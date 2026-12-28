@@ -31,7 +31,7 @@ def draw(size):
     pts = [(40 + x * (S - 80), 40 + y * (S - 80)) for x, y in ARROW]
     d.polygon(pts, fill=(255, 255, 255, 255))
 
-    # 点击反馈：三圈由大到小的琥珀色圆环
+    # 点击反馈：两圈由大到小的琥珀色圆环
     cx, cy = 40 + 0.74 * (S - 80), 40 + 0.30 * (S - 80)
     for r, w in ((86, 22), (52, 18)):
         d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=AMBER, width=w)
@@ -46,10 +46,11 @@ def main():
     os.makedirs(out_dir, exist_ok=True)
     sizes = [16, 24, 32, 48, 64, 128, 256]
     base = draw(256)
-    base.save(os.path.join(out_dir, "clickflow.ico"),
-              sizes=[(s, s) for s in sizes])
+    ico = os.path.join(out_dir, "clickflow.ico")
+    base.save(ico, sizes=[(s, s) for s in sizes])
     base.save(os.path.join(out_dir, "clickflow.png"))
-    print("已生成 %s" % os.path.join(out_dir, "clickflow.ico"))
+    # 只用 ASCII 输出，避免 CI 控制台编码不是 UTF-8 时抛 UnicodeEncodeError
+    print("icon written: %s" % ico)
 
 
 if __name__ == "__main__":
