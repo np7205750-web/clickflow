@@ -1,0 +1,66 @@
+name: build
+
+# 推到 main 就跑一遍：测试 → 打 EXE → 打安装包 → 挂到 Release。
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 核心逻辑测试
+        run: python -m unittest discover -s tests -v
+
+      - name: 装打包工具
+        run: python -m pip install --upgrade pyinstaller pillow
+
+      - name: 生成图标
+        run: python tools/make_icon.py
+
+      - name: 打单文件 EXE
+        run: >
+          python -m PyInstaller --noconfirm --clean --onefile --windowed
+          --name ClickFlow --icon assets/clickflow.ico
+          --add-data "assets;assets" run.py
+
+      - name: 读版本号
+        id: ver
+        shell: bash
+        run: echo "v=$(python -c 'import clickflow;print(clickflow.__version__)')" >> "$GITHUB_OUTPUT"
+
+      - name: 打安装包
+        run: iscc /DAppVersion=${{ steps.ver.outputs.v }} build/installer.iss
+
+      - name: 产物清单
+        shell: bash
+        run: ls -lh dist/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ClickFlow-${{ steps.ver.outputs.v }}
+          path: |
+            dist/ClickFlow.exe
+            dist/ClickFlow-Setup-*.exe
+
+      - name: 发布到 Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v${{ steps.ver.outputs.v }}"
+          gh release view "$TAG" >/dev/null 2>&1 || \
+            gh release create "$TAG" --title "顺点 ClickFlow ${{ steps.ver.outputs.v }}" \
+              --notes-file CHANGELOG.md
+          gh release upload "$TAG" \
+            dist/ClickFlow.exe "dist/ClickFlow-Setup-${{ steps.ver.outputs.v }}.exe" --clobber
