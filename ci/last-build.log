@@ -1,3 +1,9 @@
-run: 52306303875  job: windows  result: failure
+run: 52307028299   整体结果: failure
 
-run 52306303875 is still in progress; logs will be available when it is complete
+== 逐步结论 ==
+failed to parse jq expression (line 1, column 59)
+    .jobs[].steps[] | "\(.number). \(.name): \(.conclusion // \"running\")"
+                                                              ^  unexpected token "\\"
+
+== 失败步骤日志（最后 400 行） ==
+run 52307028299 is still in progress; logs will be available when it is complete
