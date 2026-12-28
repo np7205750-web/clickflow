@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """界面冒烟测试：用 tkinter 替身把整套建窗流程跑一遍，验证联动与校验。
 
 覆盖点
@@ -25,6 +25,16 @@ import fake_tk
 fake_tk.install(force=True)
 
 from clickflow import ui  # noqa: E402
+from clickflow.platform.backend import NullBackend  # noqa: E402
+
+
+def setUpModule():
+    """把界面用的系统层钉成空实现。
+
+    否则在 Windows 上跑 CI 时，App 会拿到真的 WindowsBackend：
+    热键轮询真的开线程、点「开始」真的会起点击线程，测试就变成有副作用的了。
+    """
+    ui.get_backend = lambda: NullBackend()
 
 
 class UiSmoke(unittest.TestCase):
