@@ -102,18 +102,25 @@ jobs:
           gh release upload "$TAG" \
             dist/ClickFlow.exe "dist/ClickFlow-Setup-${{ steps.ver.outputs.v }}.exe" --clobber
 
-      # 不论成败，都把失败步骤的真实报错写回仓库，下一次打开仓库就能看到到底卡在哪一行
+      # 不论成败，都把每一步结论 + 失败日志写回仓库
       - name: 记录构建日志
         if: always()
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_ID: ${{ github.run_id }}
+          JOB_STATUS: ${{ job.status }}
         run: |
           mkdir -p ci
           {
-            echo "run: $GITHUB_RUN_ID  job: $GITHUB_JOB  result: ${{ job.status }}"
+            echo "run: $RUN_ID   整体结果: $JOB_STATUS"
             echo
-            gh run view "$GITHUB_RUN_ID" --log-failed 2>&1 | tail -400 || true
+            echo "== 逐步结论 =="
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/jobs" \
+              --jq '.jobs[].steps[] | "\(.number). \(.name): \(.conclusion // \"running\")"' 2>&1 || true
+            echo
+            echo "== 失败步骤日志（最后 400 行） =="
+            gh run view "$RUN_ID" --log-failed 2>&1 | tail -400 || true
           } > ci/last-build.log
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
