@@ -34,13 +34,21 @@ jobs:
           --name ClickFlow --icon assets/clickflow.ico
           --add-data "assets;assets" run.py
 
+      - name: 装 Inno Setup
+        run: choco install innosetup --no-progress -y
+
       - name: 读版本号
         id: ver
         shell: bash
         run: echo "v=$(python -c 'import clickflow;print(clickflow.__version__)')" >> "$GITHUB_OUTPUT"
 
       - name: 打安装包
-        run: iscc /DAppVersion=${{ steps.ver.outputs.v }} build/installer.iss
+        shell: pwsh
+        run: |
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { $iscc = "iscc" }
+          & $iscc "/DAppVersion=${{ steps.ver.outputs.v }}" "build\installer.iss"
+          if ($LASTEXITCODE -ne 0) { throw "ISCC 失败" }
 
       - name: 产物清单
         shell: bash
