@@ -33,22 +33,41 @@ jobs:
         shell: bash
         run: |
           mkdir -p assets
-          python tools/make_icon.py || echo "::warning::图标生成失败，改为无图标构建"
-          ls -l assets || true
+          python tools/make_icon.py || python -c "from PIL import Image; Image.new('RGBA',(64,64),(47,122,90,255)).save('assets/clickflow.ico', sizes=[(64,64)])"
+          ls -l assets
 
       - name: 打单文件 EXE
         shell: bash
         run: |
           mkdir -p build/_pyi dist
-          ICON=""
-          if [ -f assets/clickflow.ico ]; then ICON="--icon assets/clickflow.ico"; fi
           python -m PyInstaller --noconfirm --clean --onefile --windowed \
             --name ClickFlow --distpath dist --workpath build/_pyi --specpath build/_pyi \
-            $ICON --add-data "assets;assets" run.py
+            --icon assets/clickflow.ico --add-data "assets;assets" run.py
           ls -lh dist
 
       - name: 装 Inno Setup
-        run: choco install innosetup --no-progress -y
+        shell: pwsh
+        run: |
+          choco install innosetup --no-progress -y
+          "C:\Program Files (x86)\Inno Setup 6" | Out-File -FilePath $env:GITHUB_PATH -Append
+
+      - name: 装简体中文语言包
+        shell: pwsh
+        run: |
+          $dir = "C:\Program Files (x86)\Inno Setup 6\Languages"
+          $target = Join-Path $dir "ChineseSimplified.isl"
+          if (-not (Test-Path $target)) {
+            New-Item -ItemType Directory -Force -Path $dir | Out-Null
+            try {
+              Invoke-WebRequest -UseBasicParsing -TimeoutSec 30 `
+                -Uri "https://raw.githubusercontent.com/kira-96/Inno-Setup-Chinese-Simplified-Translation/master/ChineseSimplified.isl" `
+                -OutFile $target
+              Write-Host "语言包已就位"
+            } catch {
+              Write-Warning "语言包下载失败，安装包将用英文界面（功能不受影响）"
+            }
+          }
+          Test-Path $target
 
       - name: 读版本号
         id: ver
@@ -83,7 +102,7 @@ jobs:
           gh release upload "$TAG" \
             dist/ClickFlow.exe "dist/ClickFlow-Setup-${{ steps.ver.outputs.v }}.exe" --clobber
 
-      # 把失败步骤的真实报错写进仓库，下一次打开仓库就能看到到底卡在哪一行
+      # 不论成败，都把失败步骤的真实报错写回仓库，下一次打开仓库就能看到到底卡在哪一行
       - name: 记录构建日志
         if: always()
         shell: bash
@@ -94,7 +113,7 @@ jobs:
           {
             echo "run: $GITHUB_RUN_ID  job: $GITHUB_JOB  result: ${{ job.status }}"
             echo
-            gh run view "$GITHUB_RUN_ID" --log-failed 2>&1 | tail -300 || true
+            gh run view "$GITHUB_RUN_ID" --log-failed 2>&1 | tail -400 || true
           } > ci/last-build.log
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
