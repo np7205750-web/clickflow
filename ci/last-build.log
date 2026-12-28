@@ -1,9 +1,115 @@
-run: 52307028299   整体结果: failure
+run: 52307488267   整体结果: failure
 
 == 逐步结论 ==
-failed to parse jq expression (line 1, column 59)
-    .jobs[].steps[] | "\(.number). \(.name): \(.conclusion // \"running\")"
-                                                              ^  unexpected token "\\"
+1 Set up job success
+2 Run actions/checkout@v4 success
+3 Run actions/setup-python@v5 success
+4 初始化日志 success
+5 测试 success
+6 装打包工具 success
+7 生成图标 success
+8 打单文件 EXE failure
+9 装 Inno Setup skipped
+10 装简体中文语言包 skipped
+11 读版本号 skipped
+12 打安装包 skipped
+13 Run actions/upload-artifact@v4 success
+14 发布到 Release skipped
+15 记录构建日志 null
+29 Post Run actions/setup-python@v5 null
+30 Post Run actions/checkout@v4 null
 
-== 失败步骤日志（最后 400 行） ==
-run 52307028299 is still in progress; logs will be available when it is complete
+== 构建输出（后 300 行） ==
+test_broken_file_falls_back (test_core.TestConfig.test_broken_file_falls_back) ... ok
+test_defaults_valid (test_core.TestConfig.test_defaults_valid) ... ok
+test_invalid_values (test_core.TestConfig.test_invalid_values) ... ok
+test_keys_table (test_core.TestConfig.test_keys_table) ... ok
+test_limits_from_settings (test_core.TestConfig.test_limits_from_settings) ... ok
+test_roundtrip_and_persist (test_core.TestConfig.test_roundtrip_and_persist) ... ok
+test_clock_deadline (test_core.TestEngine.test_clock_deadline) ... ok
+test_count_limit (test_core.TestEngine.test_count_limit) ... ok
+test_double_click_spec (test_core.TestEngine.test_double_click_spec) ... ok
+test_error_propagates (test_core.TestEngine.test_error_propagates) ... ok
+test_no_click_when_stopped_before_first (test_core.TestEngine.test_no_click_when_stopped_before_first) ... ok
+test_panic_corner (test_core.TestEngine.test_panic_corner) ... ok
+test_time_limit (test_core.TestEngine.test_time_limit) ... ok
+test_until_stopped_then_manual (test_core.TestEngine.test_until_stopped_then_manual) ... ok
+test_bounds (test_core.TestPacing.test_bounds) ... ok
+test_interval_roundtrip (test_core.TestPacing.test_interval_roundtrip) ... ok
+test_jitter_bounds_respected (test_core.TestPacing.test_jitter_bounds_respected) ... ok
+test_jitter_no_accumulated_drift (test_core.TestPacing.test_jitter_no_accumulated_drift)
+抖动只影响单次落点，平均间隔仍等于基准间隔。 ... ok
+test_jitter_validation (test_core.TestPacing.test_jitter_validation) ... ok
+test_offsets_monotonic_and_count (test_core.TestPacing.test_offsets_monotonic_and_count) ... ok
+test_human_delta (test_core.TestSchedule.test_human_delta) ... ok
+test_limits (test_core.TestSchedule.test_limits) ... ok
+test_next_start_today_and_tomorrow (test_core.TestSchedule.test_next_start_today_and_tomorrow) ... ok
+test_parse (test_core.TestSchedule.test_parse) ... ok
+test_bad_cps_keeps_placeholder (test_ui_smoke.UiSmoke.test_bad_cps_keeps_placeholder) ... ok
+test_build_ok (test_ui_smoke.UiSmoke.test_build_ok) ... ok
+test_collect_rejects_bad_value (test_ui_smoke.UiSmoke.test_collect_rejects_bad_value) ... ok
+test_collect_roundtrip (test_ui_smoke.UiSmoke.test_collect_roundtrip) ... ok
+test_cps_updates_interval_and_scale (test_ui_smoke.UiSmoke.test_cps_updates_interval_and_scale) ... ok
+test_defaults_rendered (test_ui_smoke.UiSmoke.test_defaults_rendered) ... ok
+test_position_toggle_enables_entries (test_ui_smoke.UiSmoke.test_position_toggle_enables_entries) ... ok
+test_repeat_toggle (test_ui_smoke.UiSmoke.test_repeat_toggle) ... ok
+test_running_ui_state (test_ui_smoke.UiSmoke.test_running_ui_state) ... ok
+test_scale_moves_input (test_ui_smoke.UiSmoke.test_scale_moves_input) ... ok
+test_schedule_hint (test_ui_smoke.UiSmoke.test_schedule_hint) ... ok
+test_start_blocked_off_windows (test_ui_smoke.UiSmoke.test_start_blocked_off_windows)
+非 Windows 上点开始只应弹提示，不应抛异常或进入运行态。 ... ok
+test_stats_format (test_ui_smoke.UiSmoke.test_stats_format) ... ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 0.051s
+
+OK
+Collecting pyinstaller
+  Downloading pyinstaller-6.22.3-py3-none-win_amd64.whl.metadata (8.5 kB)
+Collecting pillow
+  Downloading pillow-13.0.0-cp312-cp312-win_amd64.whl.metadata (9.3 kB)
+Collecting altgraph (from pyinstaller)
+  Downloading altgraph-0.17.5-py2.py3-none-any.whl.metadata (7.5 kB)
+Requirement already satisfied: packaging>=22.0 in C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages (from pyinstaller) (26.4)
+Collecting pefile>=2022.5.30 (from pyinstaller)
+  Downloading pefile-2024.8.26-py3-none-any.whl.metadata (1.4 kB)
+Collecting pyinstaller-hooks-contrib>=2026.7 (from pyinstaller)
+  Downloading pyinstaller_hooks_contrib-2026.11-py3-none-any.whl.metadata (16 kB)
+Collecting pywin32-ctypes>=0.2.1 (from pyinstaller)
+  Downloading pywin32_ctypes-0.2.3-py3-none-any.whl.metadata (3.9 kB)
+Collecting setuptools>=42.0.0 (from pyinstaller)
+  Downloading setuptools-84.2.1-py3-none-any.whl.metadata (6.6 kB)
+Downloading pyinstaller-6.22.3-py3-none-win_amd64.whl (1.5 MB)
+   ---------------------------------------- 1.5/1.5 MB 18.9 MB/s  0:00:00
+Downloading pillow-13.0.0-cp312-cp312-win_amd64.whl (7.3 MB)
+   ---------------------------------------- 7.3/7.3 MB 74.6 MB/s  0:00:00
+Downloading pefile-2024.8.26-py3-none-any.whl (74 kB)
+Downloading pyinstaller_hooks_contrib-2026.11-py3-none-any.whl (469 kB)
+Downloading pywin32_ctypes-0.2.3-py3-none-any.whl (30 kB)
+Downloading setuptools-84.2.1-py3-none-any.whl (876 kB)
+   ---------------------------------------- 876.3/876.3 kB 19.8 MB/s  0:00:00
+Downloading altgraph-0.17.5-py2.py3-none-any.whl (21 kB)
+Installing collected packages: altgraph, setuptools, pywin32-ctypes, pyinstaller-hooks-contrib, pillow, pefile, pyinstaller
+
+Successfully installed altgraph-0.17.5 pefile-2024.8.26 pillow-13.0.0 pyinstaller-6.22.3 pyinstaller-hooks-contrib-2026.11 pywin32-ctypes-0.2.3 setuptools-84.2.1
+6.22.3
+icon written: D:\a\clickflow\clickflow\assets\clickflow.ico
+total 48
+-rw-r--r-- 1 runneradmin 197121 30510 Dec 28 13:44 clickflow.ico
+-rw-r--r-- 1 runneradmin 197121 14629 Dec 28 13:44 clickflow.png
+113 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.11
+115 INFO: Python: 3.12.10
+141 INFO: Platform: Windows-2025Server-10.0.26100-SP0
+141 INFO: Python environment: C:\hostedtoolcache\windows\Python\3.12.10\x64
+141 INFO: wrote build/_pyi\ClickFlow.spec
+143 INFO: Removing temporary files and cleaning cache in C:\Users\runneradmin\AppData\Local\pyinstaller
+145 INFO: Module search paths (PYTHONPATH):
+['D:\\a\\clickflow\\clickflow',
+ 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python312.zip',
+ 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\DLLs',
+ 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib',
+ 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64',
+ 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages',
+ 'D:\\a\\clickflow\\clickflow']
+377 INFO: Appending 'datas' from .spec
+ERROR: Unable to find 'D:\\a\\clickflow\\clickflow\\build\\_pyi\\assets' when adding binary and data files.
