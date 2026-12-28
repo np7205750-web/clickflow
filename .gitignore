@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+build/pyinstaller/
+dist/
+*.spec
+.venv/
+config.json
+assets/
