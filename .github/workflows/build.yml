@@ -82,3 +82,22 @@ jobs:
               --notes-file CHANGELOG.md
           gh release upload "$TAG" \
             dist/ClickFlow.exe "dist/ClickFlow-Setup-${{ steps.ver.outputs.v }}.exe" --clobber
+
+      # 把失败步骤的真实报错写进仓库，下一次打开仓库就能看到到底卡在哪一行
+      - name: 记录构建日志
+        if: always()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p ci
+          {
+            echo "run: $GITHUB_RUN_ID  job: $GITHUB_JOB  result: ${{ job.status }}"
+            echo
+            gh run view "$GITHUB_RUN_ID" --log-failed 2>&1 | tail -300 || true
+          } > ci/last-build.log
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ci/last-build.log
+          git commit -m "ci: 记录构建日志 [skip ci]" || true
+          git push || true
