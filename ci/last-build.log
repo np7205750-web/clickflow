@@ -1,4 +1,4 @@
-run: 52307488267   整体结果: failure
+run: 52308178376   整体结果: success
 
 == 逐步结论 ==
 1 Set up job success
@@ -8,13 +8,13 @@ run: 52307488267   整体结果: failure
 5 测试 success
 6 装打包工具 success
 7 生成图标 success
-8 打单文件 EXE failure
-9 装 Inno Setup skipped
-10 装简体中文语言包 skipped
-11 读版本号 skipped
-12 打安装包 skipped
+8 打单文件 EXE success
+9 装 Inno Setup success
+10 装简体中文语言包 success
+11 读版本号 success
+12 打安装包 success
 13 Run actions/upload-artifact@v4 success
-14 发布到 Release skipped
+14 发布到 Release success
 15 记录构建日志 null
 29 Post Run actions/setup-python@v5 null
 30 Post Run actions/checkout@v4 null
@@ -61,7 +61,7 @@ test_start_blocked_off_windows (test_ui_smoke.UiSmoke.test_start_blocked_off_win
 test_stats_format (test_ui_smoke.UiSmoke.test_stats_format) ... ok
 
 ----------------------------------------------------------------------
-Ran 37 tests in 0.051s
+Ran 37 tests in 0.038s
 
 OK
 Collecting pyinstaller
@@ -80,9 +80,9 @@ Collecting pywin32-ctypes>=0.2.1 (from pyinstaller)
 Collecting setuptools>=42.0.0 (from pyinstaller)
   Downloading setuptools-84.2.1-py3-none-any.whl.metadata (6.6 kB)
 Downloading pyinstaller-6.22.3-py3-none-win_amd64.whl (1.5 MB)
-   ---------------------------------------- 1.5/1.5 MB 18.9 MB/s  0:00:00
+   ---------------------------------------- 1.5/1.5 MB 25.4 MB/s  0:00:00
 Downloading pillow-13.0.0-cp312-cp312-win_amd64.whl (7.3 MB)
-   ---------------------------------------- 7.3/7.3 MB 74.6 MB/s  0:00:00
+   ---------------------------------------- 7.3/7.3 MB 149.1 MB/s  0:00:00
 Downloading pefile-2024.8.26-py3-none-any.whl (74 kB)
 Downloading pyinstaller_hooks_contrib-2026.11-py3-none-any.whl (469 kB)
 Downloading pywin32_ctypes-0.2.3-py3-none-any.whl (30 kB)
@@ -95,15 +95,15 @@ Successfully installed altgraph-0.17.5 pefile-2024.8.26 pillow-13.0.0 pyinstalle
 6.22.3
 icon written: D:\a\clickflow\clickflow\assets\clickflow.ico
 total 48
--rw-r--r-- 1 runneradmin 197121 30510 Dec 28 13:44 clickflow.ico
--rw-r--r-- 1 runneradmin 197121 14629 Dec 28 13:44 clickflow.png
-113 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.11
-115 INFO: Python: 3.12.10
-141 INFO: Platform: Windows-2025Server-10.0.26100-SP0
-141 INFO: Python environment: C:\hostedtoolcache\windows\Python\3.12.10\x64
-141 INFO: wrote build/_pyi\ClickFlow.spec
-143 INFO: Removing temporary files and cleaning cache in C:\Users\runneradmin\AppData\Local\pyinstaller
-145 INFO: Module search paths (PYTHONPATH):
+-rw-r--r-- 1 runneradmin 197121 30510 Dec 28 13:47 clickflow.ico
+-rw-r--r-- 1 runneradmin 197121 14629 Dec 28 13:47 clickflow.png
+155 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.11
+157 INFO: Python: 3.12.10
+191 INFO: Platform: Windows-2025Server-10.0.26100-SP0
+191 INFO: Python environment: C:\hostedtoolcache\windows\Python\3.12.10\x64
+191 INFO: wrote D:\a\clickflow\clickflow\ClickFlow.spec
+193 INFO: Removing temporary files and cleaning cache in C:\Users\runneradmin\AppData\Local\pyinstaller
+195 INFO: Module search paths (PYTHONPATH):
 ['D:\\a\\clickflow\\clickflow',
  'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python312.zip',
  'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\DLLs',
@@ -111,5 +111,144 @@ total 48
  'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64',
  'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages',
  'D:\\a\\clickflow\\clickflow']
-377 INFO: Appending 'datas' from .spec
-ERROR: Unable to find 'D:\\a\\clickflow\\clickflow\\build\\_pyi\\assets' when adding binary and data files.
+475 INFO: Appending 'datas' from .spec
+475 INFO: checking Analysis
+475 INFO: Building Analysis because Analysis-00.toc is non existent
+475 INFO: Looking for Python shared library...
+475 INFO: Using Python shared library: C:\hostedtoolcache\windows\Python\3.12.10\x64\python312.dll
+475 INFO: Running Analysis Analysis-00.toc
+475 INFO: Target bytecode optimization level: 0
+475 INFO: Initializing module dependency graph...
+479 INFO: Initializing module graph hook caches...
+495 INFO: Analyzing modules for base_library.zip ...
+1532 INFO: Processing standard module hook 'hook-heapq.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+1647 INFO: Processing standard module hook 'hook-encodings.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+3188 INFO: Processing standard module hook 'hook-math.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+3423 INFO: Processing standard module hook 'hook-pickle.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+5409 INFO: Caching module dependency graph...
+5453 INFO: Analyzing D:\a\clickflow\clickflow\run.py
+5496 INFO: Processing pre-find-module-path hook 'hook-tkinter.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\pre_find_module_path'
+5496 INFO: TclTkInfo: initializing cached Tcl/Tk info...
+6297 INFO: Processing standard module hook 'hook-_tkinter.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+6441 INFO: Processing standard module hook 'hook-_ctypes.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+6455 INFO: Processing module hooks (post-graph stage)...
+6459 INFO: Processing standard module hook 'hook-_tkinter.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+6473 INFO: Performing binary vs. data reclassification (929 entries)
+7202 INFO: Looking for ctypes DLLs
+7211 INFO: Analyzing run-time hooks ...
+7212 INFO: Including run-time hook 'pyi_rth_inspect.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+7215 INFO: Including run-time hook 'pyi_rth__tkinter.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+7244 INFO: Creating base_library.zip...
+7268 INFO: Looking for dynamic libraries
+7409 INFO: Extra DLL search directories (AddDllDirectory): []
+7409 INFO: Extra DLL search directories (PATH): []
+8088 INFO: Warnings written to D:\a\clickflow\clickflow\build\_pyi\ClickFlow\warn-ClickFlow.txt
+8108 INFO: Graph cross-reference written to D:\a\clickflow\clickflow\build\_pyi\ClickFlow\xref-ClickFlow.html
+8146 INFO: checking PYZ
+8146 INFO: Building PYZ because PYZ-00.toc is non existent
+8146 INFO: Building PYZ (ZlibArchive) D:\a\clickflow\clickflow\build\_pyi\ClickFlow\PYZ-00.pyz
+8330 INFO: Building PYZ (ZlibArchive) D:\a\clickflow\clickflow\build\_pyi\ClickFlow\PYZ-00.pyz completed successfully.
+8363 INFO: checking PKG
+8363 INFO: Building PKG because PKG-00.toc is non existent
+8363 INFO: Building PKG (CArchive) ClickFlow.pkg
+12408 INFO: Building PKG (CArchive) ClickFlow.pkg completed successfully.
+12429 INFO: Bootloader C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages\PyInstaller\bootloader\Windows-64bit-intel\runw.exe
+12429 INFO: checking EXE
+12431 INFO: Building EXE because EXE-00.toc is non existent
+12431 INFO: Building EXE from EXE-00.toc
+12431 INFO: Copying bootloader EXE to D:\a\clickflow\clickflow\dist\ClickFlow.exe
+12433 INFO: Copying icon to EXE
+12435 INFO: Copying 0 resources to EXE
+12435 INFO: Embedding manifest in EXE
+12437 INFO: Appending PKG archive to EXE
+12445 INFO: Fixing EXE headers
+12551 INFO: Building EXE from EXE-00.toc completed successfully.
+12573 INFO: Build complete! The results are available in: D:\a\clickflow\clickflow\dist
+total 12M
+-rwxr-xr-x 1 runneradmin 197121 12M Dec 28 13:48 ClickFlow.exe
+Chocolatey v2.8.0
+Installing the following packages:
+innosetup
+By installing, you accept licenses for the packages.
+InnoSetup v6.7.1 already installed.
+ Use --force to reinstall, specify a version to install, or try upgrade.
+
+Chocolatey installed 0/1 packages. 
+ See the log for details (C:\ProgramData\chocolatey\logs\chocolatey.log).
+
+Warnings:
+ - InnoSetup - InnoSetup v6.7.1 already installed.
+ Use --force to reinstall, specify a version to install, or try upgrade.
+-rwxr-xr-x 1 runneradmin 197121 1455248 Feb 11  2026 /c/Program Files (x86)/Inno Setup 6/ISCC.exe
+Inno Setup 6 Command-Line Compiler
+Copyright (C) 1997-2026 Jordan Russell. All rights reserved.
+Portions Copyright (C) 2000-2026 Martijn Laan. All rights reserved.
+Portions Copyright (C) 2001-2004 Alex Yackimoff. All rights reserved.
+https://www.innosetup.com
+
+Compiler engine version: Inno Setup 6.7.1
+Non-commercial use only
+
+Preprocessing
+   Reading file: C:\Program Files (x86)\Inno Setup 6\ISPPBuiltins.iss
+Parsing [Setup] section, line 9
+Parsing [Setup] section, line 10
+Parsing [Setup] section, line 11
+Parsing [Setup] section, line 12
+Parsing [Setup] section, line 13
+Parsing [Setup] section, line 14
+Parsing [Setup] section, line 15
+Parsing [Setup] section, line 16
+Parsing [Setup] section, line 17
+Parsing [Setup] section, line 18
+Parsing [Setup] section, line 19
+Parsing [Setup] section, line 20
+Parsing [Setup] section, line 21
+Parsing [Setup] section, line 22
+Parsing [Setup] section, line 23
+Parsing [Setup] section, line 24
+Parsing [Setup] section, line 25
+Parsing [Setup] section, line 26
+Parsing [Setup] section, line 27
+Parsing [Setup] section, line 28
+Reading file (LicenseFile)
+Reading file (WizardImageFile)
+Reading file (WizardSmallImageFile)
+Preparing Setup program executable
+   Verification successful
+   Updating icons (Setup.e32)
+   Updating version info (Setup.e32)
+Determining language code pages
+Parsing [Languages] section, line 33
+   Reading file: C:\Program Files (x86)\Inno Setup 6\Languages\ChineseSimplified.isl
+   Messages in script file
+Reading default messages from Default.isl
+Parsing [Languages] section, line 33
+   Reading file: C:\Program Files (x86)\Inno Setup 6\Languages\ChineseSimplified.isl
+Parsing [LangOptions], [Messages], and [CustomMessages] sections
+   Messages in script file
+Reading [Code] section
+Parsing [Tasks] section, line 39
+Parsing [Icons] section, line 45
+Parsing [Icons] section, line 46
+Parsing [Icons] section, line 47
+Parsing [Run] section, line 50
+Parsing [Files] section, line 42
+Creating setup files
+   Verification successful
+   Updating icons (Setup.exe)
+   Compressing: D:\a\clickflow\clickflow\build\..\dist\ClickFlow.exe
+   Compressing Setup program executable
+   Updating version info (Setup.exe)
+   Updating manifest (Setup.exe)
+
+
+Successful compile (2.765 sec). Resulting Setup program filename is:
+D:\a\clickflow\clickflow\dist\ClickFlow-Setup-1.0.0.exe
+
+Name                        Length
+----                        ------
+ClickFlow-Setup-1.0.0.exe 13321677
+ClickFlow.exe             11572009
+
+https://github.com/np7205750-web/clickflow/releases/tag/v1.0.0
