@@ -23,33 +23,51 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: 初始化日志
+        shell: bash
+        run: |
+          mkdir -p ci dist
+          : > ci/build.log
+          echo "python: $(python -V 2>&1)"
+
       - name: 测试
-        run: python -m unittest discover -s tests -v
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m unittest discover -s tests -v 2>&1 | tee -a ci/build.log
 
       - name: 装打包工具
-        run: python -m pip install --upgrade pyinstaller pillow
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m pip install --upgrade pyinstaller pillow 2>&1 | tee -a ci/build.log
+          python -m PyInstaller --version 2>&1 | tee -a ci/build.log
 
       - name: 生成图标
         shell: bash
         run: |
+          set -o pipefail
           mkdir -p assets
-          python tools/make_icon.py || python -c "from PIL import Image; Image.new('RGBA',(64,64),(47,122,90,255)).save('assets/clickflow.ico', sizes=[(64,64)])"
-          ls -l assets
+          python tools/make_icon.py 2>&1 | tee -a ci/build.log || \
+            python -c "from PIL import Image; Image.new('RGBA',(64,64),(47,122,90,255)).save('assets/clickflow.ico', sizes=[(64,64)])" 2>&1 | tee -a ci/build.log
+          ls -l assets 2>&1 | tee -a ci/build.log
 
       - name: 打单文件 EXE
         shell: bash
         run: |
+          set -o pipefail
           mkdir -p build/_pyi dist
           python -m PyInstaller --noconfirm --clean --onefile --windowed \
             --name ClickFlow --distpath dist --workpath build/_pyi --specpath build/_pyi \
-            --icon assets/clickflow.ico --add-data "assets;assets" run.py
-          ls -lh dist
+            --icon assets/clickflow.ico --add-data "assets;assets" run.py 2>&1 | tee -a ci/build.log
+          ls -lh dist 2>&1 | tee -a ci/build.log
 
       - name: 装 Inno Setup
-        shell: pwsh
+        shell: bash
         run: |
-          choco install innosetup --no-progress -y
-          "C:\Program Files (x86)\Inno Setup 6" | Out-File -FilePath $env:GITHUB_PATH -Append
+          set -o pipefail
+          choco install innosetup --no-progress -y 2>&1 | tee -a ci/build.log
+          ls -l "/c/Program Files (x86)/Inno Setup 6/ISCC.exe" 2>&1 | tee -a ci/build.log
 
       - name: 装简体中文语言包
         shell: pwsh
@@ -62,9 +80,9 @@ jobs:
               Invoke-WebRequest -UseBasicParsing -TimeoutSec 30 `
                 -Uri "https://raw.githubusercontent.com/kira-96/Inno-Setup-Chinese-Simplified-Translation/master/ChineseSimplified.isl" `
                 -OutFile $target
-              Write-Host "语言包已就位"
+              "语言包已就位"
             } catch {
-              Write-Warning "语言包下载失败，安装包将用英文界面（功能不受影响）"
+              "语言包下载失败，安装包将用英文界面（功能不受影响）"
             }
           }
           Test-Path $target
@@ -77,32 +95,37 @@ jobs:
       - name: 打安装包
         shell: pwsh
         run: |
+          $log = "ci/build.log"
           $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
           if (-not (Test-Path $iscc)) { $iscc = "iscc" }
-          & $iscc "/DAppVersion=${{ steps.ver.outputs.v }}" "build\installer.iss"
+          & $iscc "/DAppVersion=${{ steps.ver.outputs.v }}" "build\installer.iss" 2>&1 |
+            Tee-Object -FilePath $log -Append
           if ($LASTEXITCODE -ne 0) { throw "ISCC 失败" }
-          Get-ChildItem dist | Select-Object Name, Length
+          Get-ChildItem dist | Select-Object Name, Length | Tee-Object -FilePath $log -Append
 
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: ClickFlow-${{ steps.ver.outputs.v }}
+          name: ClickFlow-${{ steps.ver.outputs.v || 'unknown' }}
           path: |
             dist/ClickFlow.exe
             dist/ClickFlow-Setup-*.exe
+          if-no-files-found: warn
 
       - name: 发布到 Release
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          set -o pipefail
           TAG="v${{ steps.ver.outputs.v }}"
           gh release view "$TAG" >/dev/null 2>&1 || \
             gh release create "$TAG" --title "顺点 ClickFlow ${{ steps.ver.outputs.v }}" \
-              --notes-file CHANGELOG.md
+              --notes-file CHANGELOG.md 2>&1 | tee -a ci/build.log
           gh release upload "$TAG" \
-            dist/ClickFlow.exe "dist/ClickFlow-Setup-${{ steps.ver.outputs.v }}.exe" --clobber
+            dist/ClickFlow.exe "dist/ClickFlow-Setup-${{ steps.ver.outputs.v }}.exe" --clobber 2>&1 | tee -a ci/build.log
 
-      # 不论成败，都把每一步结论 + 失败日志写回仓库
+      # 不论成败，都把每一步结论 + 完整构建输出写回仓库
       - name: 记录构建日志
         if: always()
         shell: bash
@@ -117,13 +140,13 @@ jobs:
             echo
             echo "== 逐步结论 =="
             gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/jobs" \
-              --jq '.jobs[].steps[] | "\(.number). \(.name): \(.conclusion // \"running\")"' 2>&1 || true
+              --jq '.jobs[].steps[] | "\(.number) \(.name) \(.conclusion)"' 2>&1 || true
             echo
-            echo "== 失败步骤日志（最后 400 行） =="
-            gh run view "$RUN_ID" --log-failed 2>&1 | tail -400 || true
+            echo "== 构建输出（后 300 行） =="
+            tail -300 ci/build.log 2>&1 || true
           } > ci/last-build.log
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add ci/last-build.log
+          git add -A ci
           git commit -m "ci: 记录构建日志 [skip ci]" || true
           git push || true
