@@ -52,13 +52,15 @@ jobs:
             python -c "from PIL import Image; Image.new('RGBA',(64,64),(47,122,90,255)).save('assets/clickflow.ico', sizes=[(64,64)])" 2>&1 | tee -a ci/build.log
           ls -l assets 2>&1 | tee -a ci/build.log
 
+      # 注意：不要加 --specpath。spec 一放到别的目录，--add-data 的相对路径
+      # 就改成相对 spec 解析，，会去 build/_pyi/assets 找资源然后报 ERROR。
       - name: 打单文件 EXE
         shell: bash
         run: |
           set -o pipefail
           mkdir -p build/_pyi dist
           python -m PyInstaller --noconfirm --clean --onefile --windowed \
-            --name ClickFlow --distpath dist --workpath build/_pyi --specpath build/_pyi \
+            --name ClickFlow --distpath dist --workpath build/_pyi \
             --icon assets/clickflow.ico --add-data "assets;assets" run.py 2>&1 | tee -a ci/build.log
           ls -lh dist 2>&1 | tee -a ci/build.log
 
