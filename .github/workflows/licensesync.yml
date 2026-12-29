@@ -1,0 +1,57 @@
+name: licensesync
+
+on:
+  push:
+    paths:
+      - '.github/workflows/licensesync.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 拉取并校验文件
+        run: |
+          set -euo pipefail
+          pull() {
+            url="$1"; dest="$2"; want="$3"
+            mkdir -p "$(dirname "$dest")"
+            for i in 1 2 3 4 5 6 7 8 9 10; do
+              curl -sSL --max-time 60 -o "$dest.tmp" "$url?cb=$RANDOM$RANDOM"
+              got=$(sha256sum "$dest.tmp" | cut -d' ' -f1)
+              if [ "$got" = "$want" ]; then mv "$dest.tmp" "$dest"; echo "ok   $dest"; return 0; fi
+              echo "retry $i $dest ($got)"; sleep 6
+            done
+            echo "::error::hash mismatch $dest"; return 1
+          }
+          pull "https://aka.doubaocdn.com/s/gsQTDNcHVw" "LICENSE" "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+          pull "https://aka.doubaocdn.com/s/2PNB3ojs6c" "NOTICE" "399ad718401632710265b60a07ab8ecb816285f6cc0d8239666ec71e2a939245"
+          pull "https://aka.doubaocdn.com/s/kfVRwhFpGf" "README.md" "8e02cc20eb8abe72785436f7d7a0c4a6f64df664791484f5512183a265a7b55f"
+          pull "https://aka.doubaocdn.com/s/imtoGyh9Vz" "CHANGELOG.md" "b2f6b5888a97d71ce160b1808b8ebf7e0636c63182a8193abe80e5fdf93c708e"
+          pull "https://aka.doubaocdn.com/s/rE6u2gUKwA" "clickflow/__init__.py" "4eaf5c3a34c72ea93dd71a1d1bfc08cf34615da44246edd0128778c7debcd760"
+          pull "https://aka.doubaocdn.com/s/XLn4oTf0E7" "clickflow/ui.py" "cfb0b317188eae3f11786a6cdcb5378c84b1083e9a3b00ff0f83342931860830"
+
+      - name: 提交
+        run: |
+          git config user.name "np7205750-web"
+          git config user.email "np7205750-web@users.noreply.github.com"
+          git add -A
+          git commit -m "chore: 换 Apache License 2.0、升 1.1.0、界面底部加作者与仓库链接" || echo "no change"
+          git push
+
+      - name: 触发构建与发布 1.1.0
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run build.yml || echo "dispatch failed, will do manually"
+
+      - name: 移除本工作流
+        run: |
+          git rm -q .github/workflows/licensesync.yml
+          git commit -m "chore: 移除一次性同步工作流" || true
+          git push || true
