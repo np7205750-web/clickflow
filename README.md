@@ -99,4 +99,9 @@ tests/test_ui_smoke.py    13 项界面冒烟，靠 tkinter 替身跑建窗流程
 
 ## 许可
 
-MIT。
+[Apache License 2.0](LICENSE)，版权归 np7205750-web（见 [NOTICE](NOTICE)）。
+
+- 可以商用、可以改、可以闭源分发；再分发时**必须保留** `LICENSE`、`NOTICE` 与源码中的版权声明，改过的文件要注明改动
+- 带专利授权：贡献者不会在事后拿专利反诉使用者
+- 不提供担保，不承担使用后果
+- 软件界面底部显示 `v1.1.0 · Apache License 2.0 · © 2026 np7205750-web · github.com/np7205750-web/clickflow`

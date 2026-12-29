@@ -347,6 +347,21 @@ class App(tk.Tk):
         self.stop_btn.pack(side="left", fill="x", expand=True, padx=(10, 0))
         self.stop_btn.state(["disabled"])
 
+        credit = tk.Label(
+            foot,
+            text="v%s  ·  Apache License 2.0  ·  © 2026 np7205750-web  ·  "
+                 "github.com/np7205750-web/clickflow" % __version__,
+            bg=BG, fg=DIM, font=FONT_S, anchor="w", cursor="hand2")
+        credit.pack(fill="x", pady=(6, 0))
+        credit.bind("<Button-1>", lambda _e: self._open_repo())
+
+    def _open_repo(self):
+        try:
+            import webbrowser
+            webbrowser.open("https://github.com/np7205750-web/clickflow")
+        except Exception:
+            pass
+
     # ------------------------------------------------------------ 同步
     def _apply(self, cfg):
         self._syncing = True
