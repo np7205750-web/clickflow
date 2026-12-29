@@ -39,7 +39,7 @@ test_start_blocked_off_windows (test_ui_smoke.UiSmoke.test_start_blocked_off_win
 test_stats_format (test_ui_smoke.UiSmoke.test_stats_format) ... ok
 
 ----------------------------------------------------------------------
-Ran 37 tests in 0.038s
+Ran 37 tests in 0.034s
 
 OK
 Collecting pyinstaller
@@ -58,9 +58,9 @@ Collecting pywin32-ctypes>=0.2.1 (from pyinstaller)
 Collecting setuptools>=42.0.0 (from pyinstaller)
   Downloading setuptools-84.2.1-py3-none-any.whl.metadata (6.6 kB)
 Downloading pyinstaller-6.22.3-py3-none-win_amd64.whl (1.5 MB)
-   ---------------------------------------- 1.5/1.5 MB 25.4 MB/s  0:00:00
+   ---------------------------------------- 1.5/1.5 MB 37.3 MB/s  0:00:00
 Downloading pillow-13.0.0-cp312-cp312-win_amd64.whl (7.3 MB)
-   ---------------------------------------- 7.3/7.3 MB 149.1 MB/s  0:00:00
+   ---------------------------------------- 7.3/7.3 MB 111.3 MB/s  0:00:00
 Downloading pefile-2024.8.26-py3-none-any.whl (74 kB)
 Downloading pyinstaller_hooks_contrib-2026.11-py3-none-any.whl (469 kB)
 Downloading pywin32_ctypes-0.2.3-py3-none-any.whl (30 kB)
@@ -73,15 +73,15 @@ Successfully installed altgraph-0.17.5 pefile-2024.8.26 pillow-13.0.0 pyinstalle
 6.22.3
 icon written: D:\a\clickflow\clickflow\assets\clickflow.ico
 total 48
--rw-r--r-- 1 runneradmin 197121 30510 Dec 28 13:47 clickflow.ico
--rw-r--r-- 1 runneradmin 197121 14629 Dec 28 13:47 clickflow.png
-155 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.11
-157 INFO: Python: 3.12.10
-191 INFO: Platform: Windows-2025Server-10.0.26100-SP0
-191 INFO: Python environment: C:\hostedtoolcache\windows\Python\3.12.10\x64
-191 INFO: wrote D:\a\clickflow\clickflow\ClickFlow.spec
-193 INFO: Removing temporary files and cleaning cache in C:\Users\runneradmin\AppData\Local\pyinstaller
-195 INFO: Module search paths (PYTHONPATH):
+-rw-r--r-- 1 runneradmin 197121 30510 Dec 29 11:21 clickflow.ico
+-rw-r--r-- 1 runneradmin 197121 14629 Dec 29 11:21 clickflow.png
+113 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.11
+113 INFO: Python: 3.12.10
+141 INFO: Platform: Windows-2025Server-10.0.26100-SP0
+141 INFO: Python environment: C:\hostedtoolcache\windows\Python\3.12.10\x64
+141 INFO: wrote D:\a\clickflow\clickflow\ClickFlow.spec
+145 INFO: Removing temporary files and cleaning cache in C:\Users\runneradmin\AppData\Local\pyinstaller
+145 INFO: Module search paths (PYTHONPATH):
 ['D:\\a\\clickflow\\clickflow',
  'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python312.zip',
  'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\DLLs',
@@ -89,61 +89,61 @@ total 48
  'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64',
  'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages',
  'D:\\a\\clickflow\\clickflow']
-475 INFO: Appending 'datas' from .spec
-475 INFO: checking Analysis
-475 INFO: Building Analysis because Analysis-00.toc is non existent
-475 INFO: Looking for Python shared library...
-475 INFO: Using Python shared library: C:\hostedtoolcache\windows\Python\3.12.10\x64\python312.dll
-475 INFO: Running Analysis Analysis-00.toc
-475 INFO: Target bytecode optimization level: 0
-475 INFO: Initializing module dependency graph...
-479 INFO: Initializing module graph hook caches...
-495 INFO: Analyzing modules for base_library.zip ...
-1532 INFO: Processing standard module hook 'hook-heapq.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
-1647 INFO: Processing standard module hook 'hook-encodings.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
-3188 INFO: Processing standard module hook 'hook-math.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
-3423 INFO: Processing standard module hook 'hook-pickle.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
-5409 INFO: Caching module dependency graph...
-5453 INFO: Analyzing D:\a\clickflow\clickflow\run.py
-5496 INFO: Processing pre-find-module-path hook 'hook-tkinter.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\pre_find_module_path'
-5496 INFO: TclTkInfo: initializing cached Tcl/Tk info...
-6297 INFO: Processing standard module hook 'hook-_tkinter.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
-6441 INFO: Processing standard module hook 'hook-_ctypes.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
-6455 INFO: Processing module hooks (post-graph stage)...
-6459 INFO: Processing standard module hook 'hook-_tkinter.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
-6473 INFO: Performing binary vs. data reclassification (929 entries)
-7202 INFO: Looking for ctypes DLLs
-7211 INFO: Analyzing run-time hooks ...
-7212 INFO: Including run-time hook 'pyi_rth_inspect.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
-7215 INFO: Including run-time hook 'pyi_rth__tkinter.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
-7244 INFO: Creating base_library.zip...
-7268 INFO: Looking for dynamic libraries
-7409 INFO: Extra DLL search directories (AddDllDirectory): []
-7409 INFO: Extra DLL search directories (PATH): []
-8088 INFO: Warnings written to D:\a\clickflow\clickflow\build\_pyi\ClickFlow\warn-ClickFlow.txt
-8108 INFO: Graph cross-reference written to D:\a\clickflow\clickflow\build\_pyi\ClickFlow\xref-ClickFlow.html
-8146 INFO: checking PYZ
-8146 INFO: Building PYZ because PYZ-00.toc is non existent
-8146 INFO: Building PYZ (ZlibArchive) D:\a\clickflow\clickflow\build\_pyi\ClickFlow\PYZ-00.pyz
-8330 INFO: Building PYZ (ZlibArchive) D:\a\clickflow\clickflow\build\_pyi\ClickFlow\PYZ-00.pyz completed successfully.
-8363 INFO: checking PKG
-8363 INFO: Building PKG because PKG-00.toc is non existent
-8363 INFO: Building PKG (CArchive) ClickFlow.pkg
-12408 INFO: Building PKG (CArchive) ClickFlow.pkg completed successfully.
-12429 INFO: Bootloader C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages\PyInstaller\bootloader\Windows-64bit-intel\runw.exe
-12429 INFO: checking EXE
-12431 INFO: Building EXE because EXE-00.toc is non existent
-12431 INFO: Building EXE from EXE-00.toc
-12431 INFO: Copying bootloader EXE to D:\a\clickflow\clickflow\dist\ClickFlow.exe
-12433 INFO: Copying icon to EXE
-12435 INFO: Copying 0 resources to EXE
-12435 INFO: Embedding manifest in EXE
-12437 INFO: Appending PKG archive to EXE
-12445 INFO: Fixing EXE headers
-12551 INFO: Building EXE from EXE-00.toc completed successfully.
-12573 INFO: Build complete! The results are available in: D:\a\clickflow\clickflow\dist
+394 INFO: Appending 'datas' from .spec
+394 INFO: checking Analysis
+394 INFO: Building Analysis because Analysis-00.toc is non existent
+394 INFO: Looking for Python shared library...
+394 INFO: Using Python shared library: C:\hostedtoolcache\windows\Python\3.12.10\x64\python312.dll
+394 INFO: Running Analysis Analysis-00.toc
+394 INFO: Target bytecode optimization level: 0
+394 INFO: Initializing module dependency graph...
+397 INFO: Initializing module graph hook caches...
+411 INFO: Analyzing modules for base_library.zip ...
+1342 INFO: Processing standard module hook 'hook-heapq.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+1449 INFO: Processing standard module hook 'hook-encodings.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+2932 INFO: Processing standard module hook 'hook-math.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+3182 INFO: Processing standard module hook 'hook-pickle.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+4882 INFO: Caching module dependency graph...
+4916 INFO: Analyzing D:\a\clickflow\clickflow\run.py
+4950 INFO: Processing pre-find-module-path hook 'hook-tkinter.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\pre_find_module_path'
+4952 INFO: TclTkInfo: initializing cached Tcl/Tk info...
+5671 INFO: Processing standard module hook 'hook-_tkinter.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+5788 INFO: Processing standard module hook 'hook-_ctypes.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+5800 INFO: Processing module hooks (post-graph stage)...
+5804 INFO: Processing standard module hook 'hook-_tkinter.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+5814 INFO: Performing binary vs. data reclassification (929 entries)
+6455 INFO: Looking for ctypes DLLs
+6462 INFO: Analyzing run-time hooks ...
+6462 INFO: Including run-time hook 'pyi_rth_inspect.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+6466 INFO: Including run-time hook 'pyi_rth__tkinter.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+6489 INFO: Creating base_library.zip...
+6508 INFO: Looking for dynamic libraries
+6632 INFO: Extra DLL search directories (AddDllDirectory): []
+6632 INFO: Extra DLL search directories (PATH): []
+7280 INFO: Warnings written to D:\a\clickflow\clickflow\build\_pyi\ClickFlow\warn-ClickFlow.txt
+7294 INFO: Graph cross-reference written to D:\a\clickflow\clickflow\build\_pyi\ClickFlow\xref-ClickFlow.html
+7324 INFO: checking PYZ
+7324 INFO: Building PYZ because PYZ-00.toc is non existent
+7324 INFO: Building PYZ (ZlibArchive) D:\a\clickflow\clickflow\build\_pyi\ClickFlow\PYZ-00.pyz
+7504 INFO: Building PYZ (ZlibArchive) D:\a\clickflow\clickflow\build\_pyi\ClickFlow\PYZ-00.pyz completed successfully.
+7530 INFO: checking PKG
+7530 INFO: Building PKG because PKG-00.toc is non existent
+7530 INFO: Building PKG (CArchive) ClickFlow.pkg
+11510 INFO: Building PKG (CArchive) ClickFlow.pkg completed successfully.
+11526 INFO: Bootloader C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages\PyInstaller\bootloader\Windows-64bit-intel\runw.exe
+11526 INFO: checking EXE
+11526 INFO: Building EXE because EXE-00.toc is non existent
+11526 INFO: Building EXE from EXE-00.toc
+11526 INFO: Copying bootloader EXE to D:\a\clickflow\clickflow\dist\ClickFlow.exe
+11528 INFO: Copying icon to EXE
+11530 INFO: Copying 0 resources to EXE
+11530 INFO: Embedding manifest in EXE
+11533 INFO: Appending PKG archive to EXE
+11540 INFO: Fixing EXE headers
+11627 INFO: Building EXE from EXE-00.toc completed successfully.
+11644 INFO: Build complete! The results are available in: D:\a\clickflow\clickflow\dist
 total 12M
--rwxr-xr-x 1 runneradmin 197121 12M Dec 28 13:48 ClickFlow.exe
+-rwxr-xr-x 1 runneradmin 197121 12M Dec 29 11:22 ClickFlow.exe
 Chocolatey v2.8.0
 Installing the following packages:
 innosetup
@@ -221,12 +221,11 @@ Creating setup files
    Updating manifest (Setup.exe)
 
 
-Successful compile (2.765 sec). Resulting Setup program filename is:
+Successful compile (2.156 sec). Resulting Setup program filename is:
 D:\a\clickflow\clickflow\dist\ClickFlow-Setup-1.0.0.exe
 
 Name                        Length
 ----                        ------
-ClickFlow-Setup-1.0.0.exe 13321677
-ClickFlow.exe             11572009
+ClickFlow-Setup-1.0.0.exe 13321357
+ClickFlow.exe             11572082
 
-https://github.com/np7205750-web/clickflow/releases/tag/v1.0.0
